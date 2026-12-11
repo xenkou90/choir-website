@@ -1,73 +1,65 @@
-# React + TypeScript + Vite
+# Ambitus Choir Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A website for Ambitus Choir, a mixed choral ensemble from Nea Smyrni, Athens, founded in 2002. I built it as a gift, designing and coding every part of it from scratch.
 
-Currently, two official plugins are available:
+**Live site:** _add the link here after deploying_
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Responsive layout with a mobile hamburger menu
+- Sticky navbar with a glass blur effect and active-section highlighting
+- Photo gallery with a click-to-open lightbox
+- Upcoming performances list driven by a JSON file, so events can be updated without touching any component code
+- Contact form with client-side validation (UI only, no email sending yet)
+- Smooth scrolling, scroll-triggered fade-ins, and support for reduced-motion preferences
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- React + TypeScript
+- Vite
+- Tailwind CSS v4
+- Cormorant Garamond (Google Fonts)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting Started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+git clone https://github.com/xenkou90/choir-website.git
+cd choir-website
+npm install --legacy-peer-deps
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+`--legacy-peer-deps` is needed because Tailwind's Vite plugin hasn't yet declared support for Vite 8.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Project Structure
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/
+├── components/    Navbar, Hero, About, Gallery, Calendar, Contact, Footer, Reveal
+├── assets/        Photos
+├── events.json    Upcoming performances
+├── App.tsx
+└── index.css
+```
+
+## Updating the Events
+
+Edit `src/events.json`. Each event has a `date`, `title`, `venue`, `city` and `description`.
+
+## What I Learned
+
+- Structuring a React app into small, reusable components
+- Using the browser's IntersectionObserver API for active nav links and scroll animations
+- Responsive design with Tailwind's breakpoint prefixes
+- Keeping content (JSON) separate from presentation (components)
+- Debugging build tooling and cross-browser quirks (Firefox renders scrollbar styling differently)
+
+## Roadmap
+
+- Connect the contact form to a real email service
+- Replace the placeholder social links with the choir's real profiles
+- Add a bilingual (Greek/English) toggle
+
+## License
+
+MIT
